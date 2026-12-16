@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bureinfogu · Galería artística</title>
+  <link rel="icon" type="image/png" href="https://png.pngtree.com/png-clipart/20250621/original/pngtree-blue-crystal-sphere-with-transparent-reflective-surface-and-shine-png-image_21211808.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#inicio">Bureinfogu</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#artistas">Artistas</a></li>
+        <li><button type="button" id="tema" class="tema-btn" aria-pressed="false">Modo oscuro</button></li>
+        <li><a class="nav-cta" href="#enviar">Enviar una obra</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-text">
+        <h1>Descubre formas de hacer arte</h1>
+        <p>Pixel art, pintura, manga, animación y más. Explora obras de artistas emergentes o suma la tuya.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#galeria">Explorar obras</a>
+          <a class="btn btn-alt" href="#enviar">Enviar una obra</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="chips-band" aria-label="Categorías">
+      <ul id="chips" class="chips"></ul>
+    </section>
+
+    <section id="galeria" class="section">
+      <h2>Galería</h2>
+      <form id="filtros" class="filtros" role="search" novalidate>
+        <label>Buscar
+          <input type="search" id="buscar" placeholder="Obra, artista, categoría o técnica">
+        </label>
+        <label>Categoría
+          <select id="f-categoria"><option value="">Todas</option></select>
+        </label>
+        <label>Técnica o estilo
+          <select id="f-tecnica"><option value="">Todas</option></select>
+        </label>
+        <button type="button" id="limpiar" class="btn btn-alt">Limpiar filtros</button>
+      </form>
+      <p id="conteo" class="conteo" role="status"></p>
+      <div id="galeria-grid" class="grid-obras"></div>
+    </section>
+
+    <section id="artistas" class="section section-gris">
+      <h2>Artistas</h2>
+      <p class="lead">Toca un perfil para ver su biografía y sus obras.</p>
+      <div id="artistas-grid" class="grid-artistas"></div>
+    </section>
+
+    <section id="enviar" class="section section-envio">
+      <h2>Enviar una obra</h2>
+      <p class="aviso"><strong>Esto es una simulación.</strong> La obra aparecerá en la galería de esta página, pero no se envía a ningún servidor y desaparece al recargar. Para recibir obras reales haría falta un servidor y una base de datos.</p>
+      <form id="form-obra" class="form" novalidate>
+        <div class="campo">
+          <label for="titulo">Nombre de la obra</label>
+          <input id="titulo" name="titulo" type="text" required minlength="3" maxlength="60" autocomplete="off">
+          <p class="error" id="err-titulo"></p>
+        </div>
+        <div class="campo">
+          <label for="artista">Nombre o seudónimo del artista</label>
+          <input id="artista" name="artista" type="text" required minlength="2" maxlength="40" autocomplete="off">
+          <p class="error" id="err-artista"></p>
+        </div>
+        <div class="campo">
+          <label for="categoria">Categoría</label>
+          <select id="categoria" name="categoria" required><option value="">Elige una categoría</option></select>
+          <p class="error" id="err-categoria"></p>
+        </div>
+        <div class="campo">
+          <label for="tecnica">Técnica o estilo</label>
+          <input id="tecnica" name="tecnica" type="text" required minlength="3" maxlength="40" autocomplete="off">
+          <p class="error" id="err-tecnica"></p>
+        </div>
+        <div class="campo campo-ancho">
+          <label for="descripcion">Descripción (opcional)</label>
+          <textarea id="descripcion" name="descripcion" rows="3" maxlength="200"></textarea>
+          <p class="error" id="err-descripcion"></p>
+        </div>
+        <div class="campo campo-ancho">
+          <label for="imagen">Enlace a la imagen</label>
+          <input id="imagen" name="imagen" type="url" placeholder="https://..." autocomplete="off">
+          <p class="error" id="err-imagen"></p>
+        </div>
+        <div class="campo campo-ancho">
+          <button type="submit" class="btn">Agregar a la galería</button>
+          <p id="estado-envio" class="estado" role="status"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Bureinfogu · Mateo Alexis Gallego Guisao</p>
+  </footer>
+
+  <dialog id="detalle" aria-label="Detalle"></dialog>
+</body>
+</html>
